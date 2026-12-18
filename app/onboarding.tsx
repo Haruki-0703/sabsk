@@ -1,8 +1,10 @@
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Notifications from "expo-notifications";
+import { syncNotifications } from "@/lib/notifications";
 
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
@@ -40,9 +42,9 @@ const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "4",
-    title: "クラウドで同期",
-    description: "複数デバイス間でデータを同期。いつでもどこでもアクセスできます。",
-    icon: "☁️",
+    title: "バックアップも簡単",
+    description: "データはこの端末に保存されます。設定からバックアップを書き出して、機種変更時に復元できます。",
+    icon: "💾",
   },
 ];
 
@@ -51,27 +53,18 @@ export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
   const colorScheme = useColorScheme();
   const textSecondary = useThemeColor({}, "textSecondary");
-  const cardBackground = useThemeColor({}, "cardBackground");
   const tint = Colors[colorScheme ?? "light"].tint;
 
   const [currentStep, setCurrentStep] = useState(0);
 
   useEffect(() => {
-    // オンボーディング完了フラグをチェック
-    checkOnboardingStatus();
-  }, []);
-
-  const checkOnboardingStatus = async () => {
-    try {
-      const completed = await AsyncStorage.getItem(ONBOARDING_COMPLETED_KEY);
-      if (completed) {
-        // すでに完了している場合はホームに遷移
-        router.replace("/(tabs)");
-      }
-    } catch (error) {
-      console.error("Failed to check onboarding status:", error);
-    }
-  };
+    // すでに完了済みならホームへ（通常は _layout の OnboardingGate が先に判定する）
+    AsyncStorage.getItem(ONBOARDING_COMPLETED_KEY)
+      .then((completed) => {
+        if (completed) router.replace("/(tabs)");
+      })
+      .catch((error) => console.error("Failed to check onboarding status:", error));
+  }, [router]);
 
   const handleNext = () => {
     if (currentStep < ONBOARDING_STEPS.length - 1) {
@@ -88,6 +81,11 @@ export default function OnboardingScreen() {
   const completeOnboarding = async () => {
     try {
       await AsyncStorage.setItem(ONBOARDING_COMPLETED_KEY, "true");
+      if (Platform.OS !== "web") {
+        // 請求日リマインダーのため通知権限を確認する（拒否されても続行）
+        await Notifications.requestPermissionsAsync().catch(() => undefined);
+        await syncNotifications();
+      }
       router.replace("/(tabs)");
     } catch (error) {
       console.error("Failed to complete onboarding:", error);
@@ -95,7 +93,6 @@ export default function OnboardingScreen() {
   };
 
   const step = ONBOARDING_STEPS[currentStep];
-  const progress = ((currentStep + 1) / ONBOARDING_STEPS.length) * 100;
 
   return (
     <ThemedView style={styles.container}>

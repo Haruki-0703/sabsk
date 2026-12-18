@@ -100,7 +100,7 @@ export default function EditScreen() {
         });
       }
       router.back();
-    } catch (error) {
+    } catch {
       Alert.alert("エラー", "保存に失敗しました");
     } finally {
       setSaving(false);

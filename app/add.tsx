@@ -1,6 +1,6 @@
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useRouter } from "expo-router";
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Alert,
   FlatList,
@@ -133,7 +133,7 @@ export default function AddScreen() {
         note: note.trim() || undefined,
       });
       router.back();
-    } catch (error) {
+    } catch {
       Alert.alert("エラー", "保存に失敗しました");
     } finally {
       setSaving(false);

@@ -1,6 +1,7 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from "@react-navigation/native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Stack } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Stack, useRootNavigationState, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -17,6 +18,26 @@ import type { EdgeInsets, Metrics, Rect } from "react-native-safe-area-context";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { trpc, createTRPCClient } from "@/lib/trpc";
 import { initManusRuntime, subscribeSafeAreaInsets } from "@/lib/manus-runtime";
+
+const ONBOARDING_COMPLETED_KEY = "@subsk_onboarding_completed";
+
+/** 初回起動時のみオンボーディングへ遷移する */
+function OnboardingGate() {
+  const router = useRouter();
+  const navigationState = useRootNavigationState();
+
+  useEffect(() => {
+    if (!navigationState?.key) return;
+    AsyncStorage.getItem(ONBOARDING_COMPLETED_KEY)
+      .then((done) => {
+        if (!done) router.replace("/onboarding");
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [navigationState?.key]);
+
+  return null;
+}
 
 const DEFAULT_WEB_INSETS: EdgeInsets = { top: 0, right: 0, bottom: 0, left: 0 };
 const DEFAULT_WEB_FRAME: Rect = { x: 0, y: 0, width: 0, height: 0 };
@@ -84,10 +105,14 @@ export default function RootLayout() {
               <Stack.Screen name="templates" options={{ headerShown: false, presentation: "modal" }} />
               <Stack.Screen name="detail/[id]" options={{ headerShown: false }} />
               <Stack.Screen name="edit/[id]" options={{ headerShown: false }} />
+              <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
+              <Stack.Screen name="payment-history" options={{ headerShown: false }} />
+              <Stack.Screen name="cloud-backup-settings" options={{ headerShown: false }} />
               <Stack.Screen name="notification-settings" options={{ headerShown: false }} />
               <Stack.Screen name="privacy-policy" options={{ headerShown: false }} />
               <Stack.Screen name="terms-of-service" options={{ headerShown: false }} />
             </Stack>
+            <OnboardingGate />
             <StatusBar style="auto" />
           </ThemeProvider>
         </QueryClientProvider>

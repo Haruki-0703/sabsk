@@ -3,9 +3,9 @@ import * as Notifications from "expo-notifications";
 import { useCallback, useEffect, useState } from "react";
 import { Platform } from "react-native";
 
+import { NOTIFICATION_SETTINGS_KEY, syncNotifications } from "@/lib/notifications";
 import { Subscription } from "@/types/subscription";
 
-const NOTIFICATION_SETTINGS_KEY = "notification_settings";
 
 export interface NotificationSettings {
   enabled: boolean;
@@ -69,6 +69,7 @@ export function useNotifications() {
     try {
       await AsyncStorage.setItem(NOTIFICATION_SETTINGS_KEY, JSON.stringify(newSettings));
       setSettings(newSettings);
+      await syncNotifications();
     } catch (error) {
       console.error("Failed to save notification settings:", error);
     }

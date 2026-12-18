@@ -18,7 +18,6 @@ import {
   SUBSCRIPTION_TEMPLATES,
   SubscriptionTemplate,
   getPopularTemplates,
-  getTemplatesByCategory,
   searchTemplates,
 } from "@/constants/templates";
 import { useColorScheme } from "@/hooks/use-color-scheme";

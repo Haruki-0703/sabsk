@@ -31,6 +31,8 @@ const MAPPING = {
   "list.bullet": "list",
   "doc.text.fill": "description",
   "lock.fill": "lock",
+  "clock.fill": "history",
+  "icloud.fill": "backup",
 } as IconMapping;
 
 /**
