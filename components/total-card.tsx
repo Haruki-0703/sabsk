@@ -12,7 +12,6 @@ interface TotalCardProps {
 
 export function TotalCard({ monthlyTotal, yearlyTotal, subscriptionCount }: TotalCardProps) {
   const tint = useThemeColor({}, "tint");
-  const textSecondary = useThemeColor({}, "textSecondary");
 
   return (
     <View style={[styles.card, { backgroundColor: tint }]}>

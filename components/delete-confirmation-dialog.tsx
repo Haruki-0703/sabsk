@@ -29,7 +29,6 @@ export function DeleteConfirmationDialog({
   const insets = useSafeAreaInsets();
   const colorScheme = useColorScheme();
   const cardBackground = useThemeColor({}, "cardBackground");
-  const textColor = useThemeColor({}, "text");
   const textSecondary = useThemeColor({}, "textSecondary");
   const tint = Colors[colorScheme ?? "light"].tint;
 

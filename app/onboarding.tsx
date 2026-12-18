@@ -1,11 +1,10 @@
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { syncNotifications } from "@/lib/notifications";
-import { Platform } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
@@ -54,27 +53,18 @@ export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
   const colorScheme = useColorScheme();
   const textSecondary = useThemeColor({}, "textSecondary");
-  const cardBackground = useThemeColor({}, "cardBackground");
   const tint = Colors[colorScheme ?? "light"].tint;
 
   const [currentStep, setCurrentStep] = useState(0);
 
   useEffect(() => {
-    // オンボーディング完了フラグをチェック
-    checkOnboardingStatus();
-  }, []);
-
-  const checkOnboardingStatus = async () => {
-    try {
-      const completed = await AsyncStorage.getItem(ONBOARDING_COMPLETED_KEY);
-      if (completed) {
-        // すでに完了している場合はホームに遷移
-        router.replace("/(tabs)");
-      }
-    } catch (error) {
-      console.error("Failed to check onboarding status:", error);
-    }
-  };
+    // すでに完了済みならホームへ（通常は _layout の OnboardingGate が先に判定する）
+    AsyncStorage.getItem(ONBOARDING_COMPLETED_KEY)
+      .then((completed) => {
+        if (completed) router.replace("/(tabs)");
+      })
+      .catch((error) => console.error("Failed to check onboarding status:", error));
+  }, [router]);
 
   const handleNext = () => {
     if (currentStep < ONBOARDING_STEPS.length - 1) {
@@ -103,7 +93,6 @@ export default function OnboardingScreen() {
   };
 
   const step = ONBOARDING_STEPS[currentStep];
-  const progress = ((currentStep + 1) / ONBOARDING_STEPS.length) * 100;
 
   return (
     <ThemedView style={styles.container}>
