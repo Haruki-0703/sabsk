@@ -189,6 +189,22 @@ pnpm qr
 
 ---
 
+## Running in Xcode (iOS)
+
+Requires a Mac with Xcode and CocoaPods. `ios/` is generated (gitignored); never edit it by hand — change `app.config.ts` and regenerate.
+
+```bash
+pnpm install
+pnpm ios:prebuild      # expo prebuild --platform ios --clean  (generates ios/ and installs pods)
+pnpm ios:open          # opens ios/SubscK.xcworkspace  (always open the .xcworkspace, not .xcodeproj)
+# or build/run on a simulator straight from the CLI:
+pnpm ios               # expo run:ios
+```
+
+In Xcode: select the `SubscK` target → Signing & Capabilities → pick your Team (a real device or release build needs this). The bundle id is `space.manus.subsk.t20251216093925` (set in `app.config.ts`; change `bundleId` there and in `constants/oauth.ts` together if you want your own). Start Metro with `npx expo start --dev-client` if the app can't find the bundler. The app is fully offline, so no backend is needed on device.
+
+---
+
 ## Architecture Overview
 
 ### Data Flow
