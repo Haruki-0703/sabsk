@@ -345,7 +345,7 @@ const styles = StyleSheet.create({
     fontSize: 17,
     lineHeight: 22,
     padding: 16,
-    borderRadius: 12,
+    borderRadius: 18,
   },
   textArea: {
     minHeight: 80,
@@ -386,7 +386,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     padding: 16,
-    borderRadius: 12,
+    borderRadius: 18,
     gap: 12,
   },
   dateText: {

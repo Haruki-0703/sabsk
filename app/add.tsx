@@ -656,7 +656,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "#E5E5EA",
+    borderColor: "rgba(120, 124, 150, 0.25)",
   },
   categoryChipText: {
     fontSize: 13,
@@ -779,7 +779,7 @@ const styles = StyleSheet.create({
   },
   templateItem: {
     borderWidth: 1,
-    borderRadius: 12,
+    borderRadius: 18,
     padding: 12,
     flexDirection: "row",
     alignItems: "center",

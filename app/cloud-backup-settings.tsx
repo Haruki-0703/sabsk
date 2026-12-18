@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
   spacer: { width: 44 },
   title: { fontSize: 20, lineHeight: 25, fontWeight: "600" },
   scrollContent: { padding: 16, gap: 16, paddingBottom: 48 },
-  card: { borderRadius: 12, padding: 16, gap: 12 },
+  card: { borderRadius: 18, padding: 16, gap: 12 },
   cardTitle: { fontSize: 17, lineHeight: 22, fontWeight: "600" },
   body: { fontSize: 15, lineHeight: 21 },
   input: {

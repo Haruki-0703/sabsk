@@ -1,6 +1,9 @@
 // Load environment variables with proper priority (system > .env)
 import "./scripts/load-env.js";
 import type { ExpoConfig } from "expo/config";
+// バージョンは constants/version.json が唯一の定義（設定画面・バックアップと共通）
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { version: APP_VERSION } = require("./constants/version.json") as { version: string };
 
 // Bundle ID format: space.manus.<project_name_dots>.<timestamp>
 // e.g., "my-app" created at 2024-01-15 10:30:45 -> "space.manus.my.app.t20240115103045"
@@ -25,7 +28,7 @@ const env = {
 const config: ExpoConfig = {
   name: env.appName,
   slug: env.appSlug,
-  version: "1.5.0",
+  version: APP_VERSION,
   orientation: "portrait",
   icon: "./assets/images/icon.png",
   scheme: env.scheme,

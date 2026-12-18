@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   infoCard: {
-    borderRadius: 12,
+    borderRadius: 18,
     marginBottom: 24,
     overflow: "hidden",
   },
@@ -305,7 +305,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     padding: 16,
-    borderRadius: 12,
+    borderRadius: 18,
     gap: 8,
   },
   deleteButtonPressed: {

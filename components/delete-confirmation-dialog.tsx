@@ -92,7 +92,7 @@ export function DeleteConfirmationDialog({
               style={({ pressed }) => [
                 styles.button,
                 styles.deleteButton,
-                { backgroundColor: "#FF3B30" },
+                { backgroundColor: "#F04438" },
                 pressed && !isLoading && styles.deleteButtonPressed,
                 isLoading && styles.buttonDisabled,
               ]}
@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
   },
   cancelButton: {
     borderWidth: 1,
-    borderColor: "#E5E5EA",
+    borderColor: "rgba(120, 124, 150, 0.25)",
   },
   buttonText: {
     fontSize: 16,
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   deleteButton: {
-    backgroundColor: "#FF3B30",
+    backgroundColor: "#F04438",
   },
   deleteButtonPressed: {
     opacity: 0.8,

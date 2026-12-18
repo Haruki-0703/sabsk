@@ -4,7 +4,7 @@
 
 **SubscK** (サブスク管理アプリ) is a subscription management app targeting the Japanese market. The core value proposition is helping users instantly see their total monthly costs and avoid forgetting to cancel subscriptions.
 
-- **Current Version**: 1.5.0
+- **Current Version**: 1.6.0
 - **Platform**: iOS, Android, and Web (via Expo)
 - **Primary Language**: TypeScript (strict mode)
 - **Package Manager**: pnpm 9.12.0
@@ -314,17 +314,20 @@ function MyComponent() {
 }
 ```
 
-### Light / Dark Color Palette
+### Light / Dark Color Palette (v1.6.0 indigo theme)
 
 | Token | Light | Dark |
 |-------|-------|------|
-| `background` | `#F2F2F7` | `#000000` |
-| `cardBackground` | `#FFFFFF` | `#1C1C1E` |
-| `tint` (primary) | `#007AFF` | `#0A84FF` |
-| `text` | `#000000` | `#FFFFFF` |
-| `textSecondary` | `#8E8E93` | `#8E8E93` |
-| `destructive` | `#FF3B30` | `#FF453A` |
-| `success` | `#34C759` | `#30D158` |
+| `background` | `#F5F6FA` | `#0B0C12` |
+| `cardBackground` | `#FFFFFF` | `#161821` |
+| `tint` (primary) | `#5B5FEF` | `#8B8EFF` |
+| `tintSoft` | `#ECECFE` | `#23244A` |
+| `text` | `#12131A` | `#F4F5F9` |
+| `textSecondary` | `#6B7080` | `#9AA0B4` |
+| `destructive` | `#F04438` | `#FF6B60` |
+| `success` | `#12B76A` | `#32D583` |
+
+Other tokens in `constants/theme.ts`: `Gradients.hero` (hero card), `Shadows.card` / `Shadows.floating`, `BorderRadius` (sm 10 … xl 28), `Typography`. Spread them into `StyleSheet.create` styles (e.g. `...Shadows.card`) rather than re-declaring values.
 
 ### Themed Components
 
@@ -495,7 +498,9 @@ describe("my feature", () => {
 });
 ```
 
-Run tests: `pnpm test`
+Run tests: `pnpm test` (Vitest; `vitest.config.ts` maps `@/` to the repo root; AsyncStorage is mocked in `tests/payments.test.ts`).
+
+Web smoke test (all main screens, light + dark, optional screenshots): `npx expo export --platform web --output-dir dist-web` then `NODE_PATH=$(npm root -g) node scripts/smoke-web.cjs dist-web shots` (needs a global Playwright). Note `app.config.ts` can only `require` JS/JSON, not local `.ts` files — the app version lives in `constants/version.json`; bump it there only.
 
 ---
 
@@ -517,10 +522,10 @@ Run tests: `pnpm test`
 
 ### UI/Design
 
-- Follow **Apple Human Interface Guidelines** for layout and interaction patterns
+- Modern, soft look (v1.6.0): indigo accent, large radii, soft shadows; still respect iOS interaction patterns
 - Minimum touch target size: **44pt**
 - Base spacing unit: **8pt** (use `Spacing.*` constants)
-- Card border radius: **12pt** (`BorderRadius.md`)
+- Card border radius: **20pt** (`BorderRadius.lg`); hero card 28pt (`BorderRadius.xl`)
 - Primary color: `Colors[scheme].tint` (`#007AFF` / `#0A84FF`)
 
 ### Localization
@@ -584,4 +589,5 @@ Run tests: `pnpm test`
 | v1.3.1 | Bug fixes, UX polish |
 | v1.4.0 | Home widget (iOS/Android), Pull-to-Refresh |
 | v1.4.1 | Version display in settings, UI tweaks |
+| v1.6.0 | Design refresh (indigo theme tokens, gradient hero card, softer cards), payment-settling logic extracted to `lib/payments.ts` with tests |
 | v1.5.0 | Payment history, onboarding, backup/restore (Google/Apple sign-in was a stub and has been removed) |

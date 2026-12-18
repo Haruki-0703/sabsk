@@ -1,4 +1,4 @@
-import { useRouter, Link } from "expo-router";
+import { useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { 
   ActivityIndicator, 
@@ -15,7 +15,7 @@ import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { TotalCard } from "@/components/total-card";
 import { IconSymbol } from "@/components/ui/icon-symbol";
-import { Colors } from "@/constants/theme";
+import { Colors, Gradients, Shadows, Typography } from "@/constants/theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useSubscriptions } from "@/hooks/use-subscriptions";
 import { Subscription } from "@/types/subscription";
@@ -25,7 +25,8 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const colorScheme = useColorScheme();
   const { subscriptions, loading, monthlyTotal, yearlyTotal, reload } = useSubscriptions();
-  const tint = Colors[colorScheme ?? "light"].tint;
+  const palette = Colors[colorScheme ?? "light"];
+  const tint = palette.tint;
   const [refreshing, setRefreshing] = useState(false);
 
   const handleRefresh = useCallback(async () => {
@@ -114,22 +115,23 @@ export default function HomeScreen() {
 
       <View style={[styles.fabContainer, { bottom: Math.max(insets.bottom, 16) + 60 }]}>
         {/* テンプレートから追加 */}
-        <Link href="/templates" asChild>
-          <Pressable
-            style={({ pressed }) => [
-              styles.fabSecondary,
-              pressed && styles.fabPressed,
-            ]}
-          >
-            <IconSymbol name="list.bullet" size={22} color={tint} />
-          </Pressable>
-        </Link>
+        <Pressable
+          onPress={() => router.push("/templates")}
+          accessibilityLabel="テンプレートから追加"
+          style={({ pressed }) => [
+            styles.fabSecondary,
+            { backgroundColor: palette.tintSoft },
+            pressed && styles.fabPressed,
+          ]}
+        >
+          <IconSymbol name="list.bullet" size={22} color={tint} />
+        </Pressable>
         {/* 手動で追加 */}
         <Pressable
           onPress={handleAddPress}
           style={({ pressed }) => [
             styles.fab,
-            { backgroundColor: tint },
+            { backgroundColor: Gradients.hero[colorScheme ?? "light"][0] },
             pressed && styles.fabPressed,
           ]}
         >
@@ -154,9 +156,7 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   title: {
-    fontSize: 34,
-    lineHeight: 41,
-    fontWeight: "700",
+    ...Typography.largeTitle,
   },
   listContent: {
     paddingBottom: 100,
@@ -167,9 +167,7 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   sectionTitle: {
-    fontSize: 20,
-    lineHeight: 25,
-    fontWeight: "600",
+    ...Typography.title,
   },
   emptyContainer: {
     alignItems: "center",
@@ -194,16 +192,12 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   fab: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 60,
+    height: 60,
+    borderRadius: 22,
     justifyContent: "center",
     alignItems: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
+    ...Shadows.floating,
   },
   fabPressed: {
     opacity: 0.9,
@@ -212,16 +206,10 @@ const styles = StyleSheet.create({
   fabSecondary: {
     width: 48,
     height: 48,
-    borderRadius: 24,
+    borderRadius: 16,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 4,
-    elevation: 4,
-    borderWidth: 1,
-    borderColor: "rgba(0, 0, 0, 0.1)",
+    alignSelf: "flex-end",
+    ...Shadows.card,
   },
 });

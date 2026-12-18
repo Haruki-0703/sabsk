@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: "#E5E5EA",
+    borderColor: "rgba(120, 124, 150, 0.25)",
   },
   categoryChipText: {
     fontSize: 13,
@@ -402,7 +402,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   templateCard: {
-    borderRadius: 12,
+    borderRadius: 18,
     padding: 12,
     flexDirection: "row",
     alignItems: "center",
@@ -456,7 +456,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#007AFF",
+    backgroundColor: "#5B5FEF",
     justifyContent: "center",
     alignItems: "center",
   },

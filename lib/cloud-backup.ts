@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { version as APP_VERSION } from '@/constants/version.json';
 import { Subscription } from '@/types/subscription';
 import { PaymentHistory } from '@/types/payment-history';
 
@@ -19,7 +20,7 @@ export async function exportBackupData(
   paymentHistory: PaymentHistory[]
 ): Promise<CloudBackupData> {
   return {
-    version: '1.5.0',
+    version: APP_VERSION,
     timestamp: new Date().toISOString(),
     subscriptions,
     paymentHistory,

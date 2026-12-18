@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
     marginLeft: 4,
   },
   settingsCard: {
-    borderRadius: 12,
+    borderRadius: 18,
     overflow: "hidden",
   },
   settingsRow: {
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
   },
   warningCard: {
     padding: 16,
-    borderRadius: 12,
+    borderRadius: 18,
   },
   warningText: {
     fontSize: 14,

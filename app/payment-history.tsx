@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
   statCard: {
     flex: 1,
     padding: 16,
-    borderRadius: 12,
+    borderRadius: 18,
     justifyContent: "center",
   },
   statLabel: {
@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     padding: 16,
     marginBottom: 8,
-    borderRadius: 12,
+    borderRadius: 18,
   },
   paymentInfo: {
     flex: 1,

@@ -1,11 +1,12 @@
 import { useMemo } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { LinearGradient } from "expo-linear-gradient";
 import Svg, { Circle, G, Path, Text as SvgText } from "react-native-svg";
 
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
-import { CategoryColors, Colors } from "@/constants/theme";
+import { CategoryColors, Colors, Gradients } from "@/constants/theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useSubscriptions } from "@/hooks/use-subscriptions";
 import { useThemeColor } from "@/hooks/use-theme-color";
@@ -110,7 +111,12 @@ export default function ReportScreen() {
         showsVerticalScrollIndicator={false}
       >
         {/* サマリーカード */}
-        <View style={[styles.summaryCard, { backgroundColor: tint }]}>
+        <LinearGradient
+          colors={Gradients.hero[colorScheme ?? "light"]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.summaryCard}
+        >
           <View style={styles.summaryRow}>
             <View style={styles.summaryItem}>
               <ThemedText style={styles.summaryLabel}>月額合計</ThemedText>
@@ -126,7 +132,7 @@ export default function ReportScreen() {
               </ThemedText>
             </View>
           </View>
-        </View>
+        </LinearGradient>
 
         {/* カテゴリ別支出 */}
         <View style={styles.section}>
@@ -147,6 +153,7 @@ export default function ReportScreen() {
                       y={95}
                       textAnchor="middle"
                       fontSize={12}
+                      fontFamily="System"
                       fill={textSecondary}
                     >
                       合計
@@ -157,6 +164,7 @@ export default function ReportScreen() {
                       textAnchor="middle"
                       fontSize={16}
                       fontWeight="bold"
+                      fontFamily="System"
                       fill={colorScheme === "dark" ? "#FFFFFF" : "#000000"}
                     >
                       {formatCurrency(monthlyTotal)}
@@ -267,9 +275,10 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   title: {
-    fontSize: 34,
-    lineHeight: 41,
-    fontWeight: "700",
+    fontSize: 32,
+    lineHeight: 38,
+    fontWeight: "800",
+    letterSpacing: -0.5,
   },
   scrollView: {
     flex: 1,

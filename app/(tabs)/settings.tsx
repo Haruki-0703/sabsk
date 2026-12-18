@@ -1,4 +1,3 @@
-import Constants from "expo-constants";
 import { useRouter } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -7,6 +6,7 @@ import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { Colors } from "@/constants/theme";
+import { version as APP_VERSION } from "@/constants/version.json";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useThemeColor } from "@/hooks/use-theme-color";
 
@@ -28,6 +28,7 @@ function SettingsItem({ icon, title, subtitle, onPress }: SettingsItemProps) {
   const cardBackground = useThemeColor({}, "cardBackground");
   const textSecondary = useThemeColor({}, "textSecondary");
   const tint = useThemeColor({}, "tint");
+  const tintSoft = useThemeColor({}, "tintSoft");
 
   return (
     <Pressable
@@ -38,8 +39,8 @@ function SettingsItem({ icon, title, subtitle, onPress }: SettingsItemProps) {
         pressed && styles.itemPressed,
       ]}
     >
-      <View style={[styles.iconContainer, { backgroundColor: tint }]}>
-        <IconSymbol name={icon} size={20} color="#FFFFFF" />
+      <View style={[styles.iconContainer, { backgroundColor: tintSoft }]}>
+        <IconSymbol name={icon} size={20} color={tint} />
       </View>
       <View style={styles.itemContent}>
         <ThemedText style={styles.itemTitle}>{title}</ThemedText>
@@ -119,7 +120,7 @@ export default function SettingsScreen() {
           <SettingsItem
             icon="info.circle.fill"
             title="バージョン"
-            subtitle={`v${Constants.expoConfig?.version ?? ""}`}
+            subtitle={`v${APP_VERSION}`}
           />
           <SettingsItem
             icon="doc.text.fill"
@@ -152,9 +153,10 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   title: {
-    fontSize: 34,
-    lineHeight: 41,
-    fontWeight: "700",
+    fontSize: 32,
+    lineHeight: 38,
+    fontWeight: "800",
+    letterSpacing: -0.5,
   },
   scrollView: {
     flex: 1,
@@ -179,7 +181,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 16,
     marginHorizontal: 16,
-    borderRadius: 12,
+    borderRadius: 18,
     marginBottom: 2,
   },
   itemPressed: {

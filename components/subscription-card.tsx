@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
-import { CategoryColors } from "@/constants/theme";
+import { BorderRadius, CategoryColors, Shadows } from "@/constants/theme";
 import { useThemeColor } from "@/hooks/use-theme-color";
 import { getServiceLogoUrl } from "@/lib/service-logos";
 import { fetchIconUrl, getIconChar } from "@/lib/icon-utils";
@@ -96,45 +96,40 @@ export function SubscriptionCard({ subscription, onPress }: SubscriptionCardProp
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 12,
+    borderRadius: BorderRadius.lg,
     marginHorizontal: 16,
     marginVertical: 6,
-    overflow: "hidden",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 3,
-    elevation: 2,
+    ...Shadows.card,
   },
   cardPressed: {
-    opacity: 0.9,
+    opacity: 0.92,
     transform: [{ scale: 0.98 }],
   },
   content: {
     flexDirection: "row",
     alignItems: "center",
-    padding: 16,
+    padding: 14,
   },
   logoContainer: {
-    marginRight: 12,
+    marginRight: 14,
   },
   logo: {
-    width: 40,
-    height: 40,
-    borderRadius: 8,
+    width: 48,
+    height: 48,
+    borderRadius: BorderRadius.md,
   },
   categoryIndicator: {
-    width: 40,
-    height: 40,
-    borderRadius: 8,
+    width: 48,
+    height: 48,
+    borderRadius: BorderRadius.md,
     justifyContent: "center",
     alignItems: "center",
   },
   categoryInitial: {
-    fontSize: 18,
-    fontWeight: "600",
+    fontSize: 20,
+    fontWeight: "700",
     color: "#FFFFFF",
-    lineHeight: 22,
+    lineHeight: 24,
   },
   leftSection: {
     flex: 1,
@@ -144,22 +139,25 @@ const styles = StyleSheet.create({
     alignItems: "flex-end",
   },
   name: {
-    fontSize: 17,
-    fontWeight: "600",
-    lineHeight: 22,
-    marginBottom: 4,
+    fontSize: 16,
+    fontWeight: "700",
+    lineHeight: 21,
+    marginBottom: 3,
   },
   meta: {
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 12,
+    lineHeight: 17,
+    fontWeight: "500",
   },
   amount: {
     fontSize: 17,
-    fontWeight: "600",
+    fontWeight: "800",
     lineHeight: 22,
+    letterSpacing: -0.3,
   },
   cycle: {
-    fontSize: 13,
-    lineHeight: 18,
+    fontSize: 12,
+    lineHeight: 17,
+    fontWeight: "500",
   },
 });

@@ -29,7 +29,7 @@ export function HomeWidget({ compact = false }: HomeWidgetProps) {
     return (
       <Pressable onPress={handlePress}>
         <LinearGradient
-          colors={["#007AFF", "#00C6FF"]}
+          colors={["#5B5FEF", "#8B5CF6"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.compactContainer}
@@ -46,7 +46,7 @@ export function HomeWidget({ compact = false }: HomeWidgetProps) {
   return (
     <Pressable onPress={handlePress}>
       <LinearGradient
-        colors={["#007AFF", "#00C6FF"]}
+        colors={["#5B5FEF", "#8B5CF6"]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={styles.container}
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     marginVertical: 8,
     borderRadius: 16,
     padding: 20,
-    shadowColor: "#007AFF",
+    shadowColor: "#5B5FEF",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   compactContainer: {
     marginHorizontal: 16,
     marginVertical: 8,
-    borderRadius: 12,
+    borderRadius: 18,
     padding: 16,
     flexDirection: "row",
     justifyContent: "space-between",
