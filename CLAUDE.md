@@ -69,7 +69,6 @@ sabsk/
 ├── hooks/                    # Custom React hooks
 │   ├── use-subscriptions.ts  # CRUD for subscriptions via AsyncStorage
 │   ├── use-auth.ts           # Auth state (user, loading, logout)
-│   ├── use-cloud-auth.ts     # Cloud backup auth
 │   ├── use-color-scheme.ts   # Platform-aware color scheme
 │   ├── use-color-scheme.web.ts
 │   ├── use-theme-color.ts
@@ -81,7 +80,9 @@ sabsk/
 │   ├── trpc.ts               # tRPC client + createTRPCClient()
 │   ├── auth.ts               # Token storage helpers (SecureStore)
 │   ├── api.ts                # REST API helpers (getMe, logout)
-│   ├── cloud-backup.ts       # Cloud sync logic
+│   ├── cloud-backup.ts       # Backup export/import (JSON) helpers
+│   ├── billing.ts            # advanceBillingDate()
+│   ├── notifications.ts      # syncNotifications() — reschedules reminders
 │   ├── icon-utils.ts         # Icon helpers
 │   ├── service-logos.ts      # Clearbit logo fetching
 │   ├── widget-data.ts        # Home widget data sharing
@@ -204,11 +205,12 @@ User Interaction
 
 ### Frontend State Management
 
-The app is **offline-first**. Subscription data lives in `AsyncStorage` (not the database). The database is used for user accounts and cloud backup only.
+The app is **offline-first**. All user data (subscriptions, payment history, notification settings, onboarding flag) lives in `AsyncStorage`. There is **no server-side sync**: the backend only provides Manus OAuth user accounts, and the app does not require login. Backup/restore is a JSON export (Share sheet) and paste-to-import (`app/cloud-backup-settings.tsx`).
 
 - `useSubscriptions()` — the primary data hook; reads/writes to AsyncStorage
 - `useAuth()` — manages authentication state; differs between web (cookie) and native (SecureStore token)
-- tRPC hooks — used for server-side operations (auth, cloud backup, notifications)
+- `useSubscriptions()` also settles due payments on load (writes `@subsk_payment_history`, advances `nextBillingDate`), then refreshes widget data and reschedules notifications
+- tRPC hooks — only `auth.*` / `system.*` exist server-side today
 
 ### Navigation Structure (Expo Router)
 
@@ -222,10 +224,10 @@ Root Stack
 ├── templates              # Modal: choose from templates
 ├── detail/[id]            # Push: subscription detail
 ├── edit/[id]              # Push: edit subscription
-├── onboarding             # Onboarding flow
-├── payment-history        # Payment history
-├── notification-settings  # Notification config
-├── cloud-backup-settings  # Cloud backup config
+├── onboarding             # Shown once on first launch (OnboardingGate in _layout.tsx)
+├── payment-history        # Reached from Settings
+├── notification-settings  # Reached from Settings
+├── cloud-backup-settings  # Backup & restore (reached from Settings)
 ├── oauth/callback         # OAuth deep link handler
 ├── privacy-policy
 └── terms-of-service
@@ -266,6 +268,7 @@ try {
   await trpc.someProtectedEndpoint.mutate(data);
 } catch (error) {
   if (error.data?.code === 'UNAUTHORIZED') {
+    // no /login screen exists in this app yet; handle accordingly
     router.push('/login');
     return;
   }
@@ -362,7 +365,7 @@ import * as db from "./db";
 
 export const appRouter = router({
   system: systemRouter,
-  auth: authRouter,
+  auth: router({ /* me, logout — already defined inline */ }),
 
   // Add your feature router:
   subscriptions: router({
@@ -541,7 +544,11 @@ Run tests: `pnpm test`
 
 4. **Protected procedures require auth error handling** — when calling `protectedProcedure` endpoints from the frontend, always catch `UNAUTHORIZED` errors.
 
-5. **Database is optional for local features** — the core subscription data lives in AsyncStorage. Only use the database for user accounts and cloud-sync features.
+5. **Database is optional** — all current features run on AsyncStorage only. Don't assume cloud sync exists.
+
+8. **New screens must be reachable** — register them in `app/_layout.tsx` and link them from a screen (Settings, etc.). Unlinked screens were a past bug.
+
+9. **Notifications** — call `syncNotifications()` (lib/notifications.ts) after any change to subscriptions or notification settings; it is a no-op on web.
 
 6. **pnpm only** — this project uses pnpm. Do not use npm or yarn.
 
@@ -561,4 +568,4 @@ Run tests: `pnpm test`
 | v1.3.1 | Bug fixes, UX polish |
 | v1.4.0 | Home widget (iOS/Android), Pull-to-Refresh |
 | v1.4.1 | Version display in settings, UI tweaks |
-| v1.5.0 | Payment history, Google/Apple Sign-In cloud backup, onboarding |
+| v1.5.0 | Payment history, onboarding, backup/restore (Google/Apple sign-in was a stub and has been removed) |

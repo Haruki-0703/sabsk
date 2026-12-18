@@ -22,11 +22,10 @@ export default function PaymentHistoryScreen() {
   const cardBackground = useThemeColor({}, "cardBackground");
   const tint = Colors[colorScheme ?? "light"].tint;
   
-  const { history, getStats, getMonthlyPayments } = usePaymentHistory();
+  const { history, getStats } = usePaymentHistory();
   const [filterType, setFilterType] = useState<FilterType>("all");
 
-  const stats = useMemo(() => getStats(), [history]);
-  const monthlyPayments = useMemo(() => getMonthlyPayments(), [history]);
+  const stats = useMemo(() => getStats(), [getStats]);
 
   const filteredHistory = useMemo(() => {
     let filtered = [...history].sort(

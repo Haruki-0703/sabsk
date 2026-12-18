@@ -1,3 +1,4 @@
+import Constants from "expo-constants";
 import { useRouter } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -10,7 +11,14 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 import { useThemeColor } from "@/hooks/use-theme-color";
 
 interface SettingsItemProps {
-  icon: "bell.fill" | "creditcard.fill" | "info.circle.fill" | "doc.text.fill" | "lock.fill";
+  icon:
+    | "bell.fill"
+    | "creditcard.fill"
+    | "info.circle.fill"
+    | "doc.text.fill"
+    | "lock.fill"
+    | "clock.fill"
+    | "icloud.fill";
   title: string;
   subtitle?: string;
   onPress?: () => void;
@@ -77,6 +85,24 @@ export default function SettingsScreen() {
 
         <View style={styles.section}>
           <ThemedText style={[styles.sectionTitle, { color: textSecondary }]}>
+            データ
+          </ThemedText>
+          <SettingsItem
+            icon="clock.fill"
+            title="支払い履歴"
+            subtitle="請求日を過ぎた支払いを自動で記録"
+            onPress={() => router.push("/payment-history")}
+          />
+          <SettingsItem
+            icon="icloud.fill"
+            title="バックアップと復元"
+            subtitle="データの書き出し・読み込み"
+            onPress={() => router.push("/cloud-backup-settings")}
+          />
+        </View>
+
+        <View style={styles.section}>
+          <ThemedText style={[styles.sectionTitle, { color: textSecondary }]}>
             一般
           </ThemedText>
           <SettingsItem
@@ -93,7 +119,7 @@ export default function SettingsScreen() {
           <SettingsItem
             icon="info.circle.fill"
             title="バージョン"
-            subtitle="v1.4.1"
+            subtitle={`v${Constants.expoConfig?.version ?? ""}`}
           />
           <SettingsItem
             icon="doc.text.fill"

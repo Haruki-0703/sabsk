@@ -3,6 +3,9 @@ import { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Notifications from "expo-notifications";
+import { syncNotifications } from "@/lib/notifications";
+import { Platform } from "react-native";
 
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
@@ -40,9 +43,9 @@ const ONBOARDING_STEPS: OnboardingStep[] = [
   },
   {
     id: "4",
-    title: "クラウドで同期",
-    description: "複数デバイス間でデータを同期。いつでもどこでもアクセスできます。",
-    icon: "☁️",
+    title: "バックアップも簡単",
+    description: "データはこの端末に保存されます。設定からバックアップを書き出して、機種変更時に復元できます。",
+    icon: "💾",
   },
 ];
 
@@ -88,6 +91,11 @@ export default function OnboardingScreen() {
   const completeOnboarding = async () => {
     try {
       await AsyncStorage.setItem(ONBOARDING_COMPLETED_KEY, "true");
+      if (Platform.OS !== "web") {
+        // 請求日リマインダーのため通知権限を確認する（拒否されても続行）
+        await Notifications.requestPermissionsAsync().catch(() => undefined);
+        await syncNotifications();
+      }
       router.replace("/(tabs)");
     } catch (error) {
       console.error("Failed to complete onboarding:", error);
